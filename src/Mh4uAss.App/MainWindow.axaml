@@ -63,13 +63,13 @@
             <RadioButton Name="RadioMale" Content="Male" GroupName="Gender" IsChecked="True" />
             <RadioButton Name="RadioFemale" Content="Female" GroupName="Gender" />
           </StackPanel>
-          <Grid ColumnDefinitions="Auto,90,Auto,90" RowDefinitions="Auto,Auto">
+          <Grid ColumnDefinitions="Auto,140" RowDefinitions="Auto,Auto,Auto">
             <TextBlock Name="LblHr" Text="HR" VerticalAlignment="Center" />
-            <NumericUpDown Name="HrBox" Grid.Column="1" Minimum="1" Maximum="12" Value="12" Margin="6,0" />
-            <TextBlock Name="LblVillage" Grid.Column="2" Text="Village" VerticalAlignment="Center" />
-            <NumericUpDown Name="VillageBox" Grid.Column="3" Minimum="1" Maximum="10" Value="10" Margin="6,0" />
-            <TextBlock Name="LblSlots" Grid.Row="1" Text="Weapon Slots" VerticalAlignment="Center" Margin="0,6,0,0" />
-            <NumericUpDown Name="WeaponSlotsBox" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="3" Value="0" Margin="6,6,0,0" />
+            <NumericUpDown Name="HrBox" Grid.Column="1" Minimum="1" Maximum="12" Value="12" Width="140" MinWidth="140" Margin="8,0,0,0" FormatString="0" VerticalContentAlignment="Center" />
+            <TextBlock Name="LblVillage" Grid.Row="1" Text="Village" VerticalAlignment="Center" Margin="0,6,0,0" />
+            <NumericUpDown Name="VillageBox" Grid.Row="1" Grid.Column="1" Minimum="1" Maximum="10" Value="10" Width="140" MinWidth="140" Margin="8,6,0,0" FormatString="0" VerticalContentAlignment="Center" />
+            <TextBlock Name="LblSlots" Grid.Row="2" Text="Weapon Slots" VerticalAlignment="Center" Margin="0,6,0,0" />
+            <NumericUpDown Name="WeaponSlotsBox" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="3" Value="0" Width="140" MinWidth="140" Margin="8,6,0,0" FormatString="0" VerticalContentAlignment="Center" />
           </Grid>
         </StackPanel>
 
@@ -84,13 +84,13 @@
 
         <TabControl Grid.Row="1" Name="HunterTabs" Margin="0,8,0,8">
           <TabItem Name="TabBlademaster" Header="Blademaster">
-            <ScrollViewer>
-              <StackPanel Name="BladeSkillPanel" Spacing="4" Margin="4" />
+            <ScrollViewer Padding="10,6,10,6">
+              <StackPanel Name="BladeSkillPanel" Spacing="4" />
             </ScrollViewer>
           </TabItem>
           <TabItem Name="TabGunner" Header="Gunner">
-            <ScrollViewer>
-              <StackPanel Name="GunnerSkillPanel" Spacing="4" Margin="4" />
+            <ScrollViewer Padding="10,6,10,6">
+              <StackPanel Name="GunnerSkillPanel" Spacing="4" />
             </ScrollViewer>
           </TabItem>
         </TabControl>

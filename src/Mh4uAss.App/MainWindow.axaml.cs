@@ -58,8 +58,8 @@ public partial class MainWindow : Window
 
     private SkillRow CreateSkillRow(bool blade, int index)
     {
-        var filter = new ComboBox { Width = 130 };
-        var skill = new ComboBox { Width = 250 };
+        var filter = new ComboBox { MinWidth = 120, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+        var skill = new ComboBox { MinWidth = 180, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
         filter.SelectionChanged += (_, _) =>
         {
             if (!_updatingUi)
@@ -70,7 +70,12 @@ public partial class MainWindow : Window
             if (!_updatingUi)
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => OnSkillChanged(blade, index));
         };
-        var panel = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 6 };
+        var panel = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("132,*"),
+            ColumnSpacing = 8
+        };
+        Grid.SetColumn(skill, 1);
         panel.Children.Add(filter);
         panel.Children.Add(skill);
         return new SkillRow(filter, skill, panel);
@@ -904,7 +909,7 @@ public partial class MainWindow : Window
 
     private sealed class SkillRow
     {
-        public SkillRow(ComboBox filter, ComboBox skill, StackPanel panel)
+        public SkillRow(ComboBox filter, ComboBox skill, Grid panel)
         {
             Filter = filter;
             Skill = skill;
@@ -913,7 +918,7 @@ public partial class MainWindow : Window
 
         public ComboBox Filter { get; }
         public ComboBox Skill { get; }
-        public StackPanel Panel { get; }
+        public Grid Panel { get; }
         public List<Skill> SkillMap { get; } = [];
         public Skill? SelectedSkill => Skill.SelectedIndex > 0 && Skill.SelectedIndex - 1 < SkillMap.Count
             ? SkillMap[Skill.SelectedIndex - 1]
