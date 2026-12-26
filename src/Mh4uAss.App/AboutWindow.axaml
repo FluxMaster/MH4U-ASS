@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.AboutWindow"
+        Title="About"
+        Width="420"
+        Height="280"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+  <StackPanel Margin="20" Spacing="10">
+    <TextBlock Text="MH4U / MH4G" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" />
+    <TextBlock Text="Athena's Armor Set Search for MH4G and MH4U" TextWrapping="Wrap" HorizontalAlignment="Center" />
+    <TextBlock Name="VersionText" Text="Version 1.13b" HorizontalAlignment="Center" />
+    <TextBlock Text="Cross-platform port. Original program by AthenaADP, MIT license." TextWrapping="Wrap" HorizontalAlignment="Center" />
+    <TextBlock Name="CreditText" TextWrapping="Wrap" HorizontalAlignment="Center" />
+    <Button Name="BtnClose" Content="Close" HorizontalAlignment="Center" Click="OnClose" />
+  </StackPanel>
+</Window>

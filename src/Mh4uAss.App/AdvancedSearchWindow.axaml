@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.AdvancedSearchWindow"
+        Title="Advanced Search"
+        Width="1100"
+        Height="620"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
+      <Button Name="BtnSearch" Content="Search" Click="OnSearch" />
+      <Button Name="BtnCancel" Content="Cancel" Click="OnCancel" />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,*,*,*,*,*" Name="ListsGrid" />
+  </DockPanel>
+</Window>

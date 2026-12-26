@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.SkillHelpWindow"
+        Title="Skill Help"
+        Width="920"
+        Height="520"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="8" ColumnDefinitions="260,*">
+    <DockPanel Grid.Column="0" Margin="0,0,8,0">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+        <RadioButton Name="RadioSkills" Content="Skills" GroupName="HelpMode" IsChecked="True" IsCheckedChanged="OnModeChanged" />
+        <RadioButton Name="RadioTrees" Content="Skill Trees" GroupName="HelpMode" IsCheckedChanged="OnModeChanged" />
+      </StackPanel>
+      <ListBox Name="HelpList" SelectionChanged="OnSelectionChanged" />
+    </DockPanel>
+    <Grid Grid.Column="1" ColumnDefinitions="*,Auto">
+      <TextBox Name="DescriptionBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+      <Border Grid.Column="1" Margin="8,0,0,0" Padding="4" BorderBrush="#CCCCCC" BorderThickness="1" Width="185">
+        <Image Name="ArmorPreviewImage" Width="175" Height="195" Stretch="None" />
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

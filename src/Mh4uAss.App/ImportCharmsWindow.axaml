@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.ImportCharmsWindow"
+        Title="Import Charms"
+        Width="520"
+        Height="520"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,8,0,0">
+      <CheckBox Name="DeleteExistingBox" Content="Delete existing charms" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Name="BtnSelectBest" Content="Select Best" Click="OnSelectBest" />
+        <Button Name="BtnSelectNone" Content="Select None" Click="OnSelectNone" />
+        <Button Name="BtnSort" Content="Sort" Click="OnSort" />
+        <Button Name="BtnImport" Content="Import" Click="OnImport" />
+        <Button Name="BtnCancel" Content="Cancel" Click="OnCancel" />
+      </StackPanel>
+    </StackPanel>
+    <ListBox Name="CharmList" />
+  </DockPanel>
+</Window>

@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.FindWindow"
+        Title="Find"
+        Width="420"
+        Height="90"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="10" ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto">
+    <TextBox Name="FindBox" KeyDown="OnFindKeyDown" />
+    <Button Name="BtnFind" Grid.Column="1" Content="Find Next" Margin="8,0,0,0" Click="OnFindNext" />
+    <Button Name="BtnClose" Grid.Column="2" Content="Close" Margin="8,0,0,0" Click="OnClose" />
+  </Grid>
+</Window>

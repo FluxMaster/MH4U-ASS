@@ -1,0 +1,140 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.MainWindow"
+        Title="Athena's ASS for MH4G and MH4U"
+        Width="1480"
+        Height="900"
+        MinWidth="1100"
+        MinHeight="700"
+        Icon="avares://Mh4uAss.App/Assets/app.ico">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top" Name="MainMenu">
+      <MenuItem Name="MenuFile" Header="_File">
+        <MenuItem Name="MenuLoad" Header="_Load" Click="OnLoadSettings" />
+        <MenuItem Name="MenuSave" Header="_Save" Click="OnSaveSettings" />
+        <MenuItem Name="MenuSaveCharms" Header="Save _Charms" Click="OnSaveCharms" />
+        <Separator />
+        <MenuItem Name="MenuExit" Header="E_xit" Click="OnExit" />
+      </MenuItem>
+      <MenuItem Name="MenuOptions" Header="_Options">
+        <MenuItem Name="MenuClearSettings" Header="_Clear Settings" Click="OnClearSettings" />
+        <Separator />
+        <MenuItem Name="OptBadSkills" Header="Allow _Bad Skills" ToggleType="CheckBox" Click="OnOptionChanged" />
+        <MenuItem Name="OptArena" Header="Allow _Arena Armor" ToggleType="CheckBox" Click="OnOptionChanged" />
+        <MenuItem Name="OptEvent" Header="Allow _Event Armor" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptExcavatedArmor" Header="Allow E_xcavated Armor" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptExcavatedWeapons" Header="Allow Excavated _Weapons" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptJapaneseDlc" Header="Allow _Japanese-Only DLC" ToggleType="CheckBox" Click="OnOptionChanged" />
+        <MenuItem Name="OptLowerTier" Header="Allow _Lower Tier Armor" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptGunnerHelms" Header="Allow _Gunner Helms" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <Separator />
+        <MenuItem Name="MenuMaxResults" Header="&amp;Max Results">
+          <TextBox Name="MaxResultsBox" Text="1000" Width="80" LostFocus="OnMaxResultsChanged" />
+        </MenuItem>
+        <MenuItem Name="OptPrintDecoNames" Header="Print &amp;Decoration Names" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptSortSkills" Header="Sort Skills &amp;Alphabetically" ToggleType="CheckBox" IsChecked="True" Click="OnOptionChanged" />
+        <MenuItem Name="OptShowPoints" Header="Show Required Skill Points" ToggleType="CheckBox" Click="OnOptionChanged" />
+        <MenuItem Name="OptSpendSlots" Header="Spend Spare Slots" ToggleType="CheckBox" Click="OnOptionChanged" />
+      </MenuItem>
+      <MenuItem Name="MenuLanguage" Header="_Language" />
+      <MenuItem Name="MenuHelp" Header="_Help">
+        <MenuItem Name="MenuSkillHelp" Header="Skill _Help" Click="OnSkillHelp" />
+        <MenuItem Name="MenuAbout" Header="_About" Click="OnAbout" />
+        <Separator />
+        <MenuItem Name="MenuUpdates" Header="Check for _Updates" Click="OnOpenFacebook" />
+        <MenuItem Name="MenuDonate" Header="_Donate" Click="OnDonate" />
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0" BorderBrush="#CCCCCC">
+      <TextBlock Name="StatusText" Text="Ready" />
+    </Border>
+
+    <Grid Margin="8" ColumnDefinitions="420,*" RowDefinitions="*">
+      <Grid Grid.Column="0" Margin="0,0,8,0" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="BtnQuickSearch" Content="Quick Search" Click="OnQuickSearch" />
+            <Button Name="BtnAdvancedSearch" Content="Advanced Search" Click="OnAdvancedSearch" />
+            <Button Name="BtnCancel" Content="Cancel" Click="OnCancelSearch" IsEnabled="False" />
+          </StackPanel>
+          <ProgressBar Name="SearchProgress" Minimum="0" Maximum="100" Height="16" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <RadioButton Name="RadioMale" Content="Male" GroupName="Gender" IsChecked="True" />
+            <RadioButton Name="RadioFemale" Content="Female" GroupName="Gender" />
+          </StackPanel>
+          <Grid ColumnDefinitions="Auto,90,Auto,90" RowDefinitions="Auto,Auto">
+            <TextBlock Name="LblHr" Text="HR" VerticalAlignment="Center" />
+            <NumericUpDown Name="HrBox" Grid.Column="1" Minimum="1" Maximum="12" Value="12" Margin="6,0" />
+            <TextBlock Name="LblVillage" Grid.Column="2" Text="Village" VerticalAlignment="Center" />
+            <NumericUpDown Name="VillageBox" Grid.Column="3" Minimum="1" Maximum="10" Value="10" Margin="6,0" />
+            <TextBlock Name="LblSlots" Grid.Row="1" Text="Weapon Slots" VerticalAlignment="Center" Margin="0,6,0,0" />
+            <NumericUpDown Name="WeaponSlotsBox" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="3" Value="0" Margin="6,6,0,0" />
+          </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6" Margin="0,8,0,0">
+          <TextBlock Name="LblCharms" Text="Charms" FontWeight="Bold" />
+          <ComboBox Name="CharmModeBox" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Name="BtnMyCharms" Content="My Charms" Click="OnManageCharms" />
+            <Button Name="BtnMyEquipment" Content="My Equipment" Click="OnManageEquipment" />
+          </StackPanel>
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Name="HunterTabs" Margin="0,8,0,8">
+          <TabItem Name="TabBlademaster" Header="Blademaster">
+            <ScrollViewer>
+              <StackPanel Name="BladeSkillPanel" Spacing="4" Margin="4" />
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Name="TabGunner" Header="Gunner">
+            <ScrollViewer>
+              <StackPanel Name="GunnerSkillPanel" Spacing="4" Margin="4" />
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+      </Grid>
+
+      <DockPanel Grid.Column="1">
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,8" ColumnDefinitions="Auto,140,Auto,*,Auto,*" RowDefinitions="Auto">
+          <TextBlock Name="LblSort" Text="Sort" VerticalAlignment="Center" />
+          <ComboBox Name="SortBox" Grid.Column="1" Margin="6,0" SelectionChanged="OnSortChanged" />
+          <TextBlock Name="LblCharmFilter" Grid.Column="2" Text="Charm" VerticalAlignment="Center" />
+          <ComboBox Name="CharmFilterBox" Grid.Column="3" Margin="6,0" SelectionChanged="OnResultFilterChanged" />
+          <TextBlock Name="LblExtraFilter" Grid.Column="4" Text="Extra skill" VerticalAlignment="Center" />
+          <ComboBox Name="ExtraSkillBox" Grid.Column="5" Margin="6,0,0,0" SelectionChanged="OnResultFilterChanged" />
+        </Grid>
+        <Grid DockPanel.Dock="Bottom" Height="210" Margin="0,8,0,0" ColumnDefinitions="*,Auto">
+          <TextBox Name="SolutionDetails" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" />
+          <Border Grid.Column="1" Margin="8,0,0,0" Padding="4" BorderBrush="#CCCCCC" BorderThickness="1" Width="185">
+            <Image Name="ArmorPreviewImage" Width="175" Height="195" Stretch="None" />
+          </Border>
+        </Grid>
+        <ScrollViewer Name="ResultsScroll" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible">
+          <DataGrid Name="ResultsGrid"
+                    Width="1460"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    SelectionMode="Single"
+                    GridLinesVisibility="Horizontal"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Disabled"
+                    CanUserResizeColumns="True"
+                    SelectionChanged="OnResultSelected">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Helm" Binding="{Binding Helm}" Width="200" MinWidth="180" />
+              <DataGridTextColumn Header="Torso" Binding="{Binding Torso}" Width="210" MinWidth="190" />
+              <DataGridTextColumn Header="Arms" Binding="{Binding Arms}" Width="200" MinWidth="180" />
+              <DataGridTextColumn Header="Waist" Binding="{Binding Waist}" Width="210" MinWidth="190" />
+              <DataGridTextColumn Header="Legs" Binding="{Binding Legs}" Width="200" MinWidth="180" />
+              <DataGridTextColumn Header="Charm" Binding="{Binding Charm}" Width="260" MinWidth="220" />
+              <DataGridTextColumn Header="Def" Binding="{Binding Defence}" Width="72" MinWidth="64" />
+              <DataGridTextColumn Header="Spare" Binding="{Binding Spare}" Width="96" MinWidth="88" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Window>

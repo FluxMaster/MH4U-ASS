@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.ManageEquipmentWindow"
+        Title="Manage Equipment"
+        Width="760"
+        Height="520"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="8" ColumnDefinitions="280,*">
+    <DockPanel Grid.Column="0" Margin="0,0,8,0">
+      <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
+        <Button Name="BtnDelete" Content="Delete" Click="OnDelete" />
+        <Button Name="BtnTrim" Content="Trim Gear" Click="OnTrim" />
+        <Button Name="BtnSave" Content="Save Gear" Click="OnSave" />
+      </StackPanel>
+      <ListBox Name="GearList" />
+    </DockPanel>
+    <StackPanel Grid.Column="1" Spacing="6">
+      <TextBlock Name="LblItemType" Text="Item Type" />
+      <ComboBox Name="ItemTypeBox" SelectionChanged="OnItemTypeChanged" />
+      <TextBlock Name="LblHunterType" Text="Hunter Type" />
+      <ComboBox Name="HunterTypeBox" />
+      <TextBlock Name="LblSkill" Text="Skill" />
+      <ComboBox Name="AbilityBox" SelectionChanged="OnAbilityChanged" />
+      <NumericUpDown Name="AmountBox" Minimum="1" Maximum="20" Value="1" />
+      <TextBlock Name="LblDefence" Text="Defence" />
+      <NumericUpDown Name="DefenceBox" Minimum="0" Maximum="200" Value="0" />
+      <WrapPanel>
+        <StackPanel Margin="0,0,8,0"><TextBlock Text="Fire" /><NumericUpDown Name="FireBox" Minimum="-8" Maximum="8" Value="0" Width="70" /></StackPanel>
+        <StackPanel Margin="0,0,8,0"><TextBlock Text="Water" /><NumericUpDown Name="WaterBox" Minimum="-8" Maximum="8" Value="0" Width="70" /></StackPanel>
+        <StackPanel Margin="0,0,8,0"><TextBlock Text="Ice" /><NumericUpDown Name="IceBox" Minimum="-8" Maximum="8" Value="0" Width="70" /></StackPanel>
+        <StackPanel Margin="0,0,8,0"><TextBlock Text="Thunder" /><NumericUpDown Name="ThunderBox" Minimum="-8" Maximum="8" Value="0" Width="70" /></StackPanel>
+        <StackPanel><TextBlock Text="Dragon" /><NumericUpDown Name="DragonBox" Minimum="-8" Maximum="8" Value="0" Width="70" /></StackPanel>
+      </WrapPanel>
+      <Button Name="BtnAdd" Content="Add New Gear" Click="OnAdd" />
+      <Button Name="BtnClose" Content="Close" Click="OnClose" HorizontalAlignment="Right" />
+    </StackPanel>
+  </Grid>
+</Window>

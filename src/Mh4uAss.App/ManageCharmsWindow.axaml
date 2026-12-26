@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Mh4uAss.App.ManageCharmsWindow"
+        Title="My Charms"
+        Width="820"
+        Height="560"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="8" ColumnDefinitions="280,*" RowDefinitions="*,Auto">
+    <DockPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,0">
+      <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
+        <Button Name="BtnImport" Content="Import" Click="OnImport" />
+        <Button Name="BtnTrim" Content="Trim Charms" Click="OnTrim" />
+        <Button Name="BtnDelete" Content="Delete Charm" Click="OnDelete" />
+        <Button Name="BtnDeleteAll" Content="Delete All Charms" Click="OnDeleteAll" />
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button Name="BtnMoveUp" Content="Move Up" Click="OnMoveUp" />
+          <Button Name="BtnMoveDown" Content="Move Down" Click="OnMoveDown" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button Name="BtnSort1" Content="Sort by Skill 1" Click="OnSort1" />
+          <Button Name="BtnSort2" Content="Sort by Skill 2" Click="OnSort2" />
+        </StackPanel>
+      </StackPanel>
+      <ListBox Name="CharmList" SelectionChanged="OnCharmSelected" />
+    </DockPanel>
+
+    <StackPanel Grid.Row="0" Grid.Column="1" Spacing="8">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Name="LblSlots" Text="Slots" VerticalAlignment="Center" />
+        <NumericUpDown Name="SlotsBox" Minimum="0" Maximum="3" Value="0" Width="80" />
+      </StackPanel>
+      <ComboBox Name="Filter1" SelectionChanged="OnFilterChanged" />
+      <ComboBox Name="Skill1" />
+      <NumericUpDown Name="Amount1" Minimum="-10" Maximum="14" Value="0" />
+      <ComboBox Name="Filter2" SelectionChanged="OnFilterChanged" />
+      <ComboBox Name="Skill2" />
+      <NumericUpDown Name="Amount2" Minimum="-10" Maximum="14" Value="0" />
+      <TextBlock Name="LegalityText" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Name="BtnAdd" Content="Add New Charm" Click="OnAdd" />
+        <Button Name="BtnSave" Content="Save Charms" Click="OnSave" />
+        <Button Name="BtnReset" Content="Reset Charm" Click="OnReset" />
+      </StackPanel>
+    </StackPanel>
+
+    <Button Grid.Row="1" Grid.Column="1" Name="BtnClose" Content="Close" HorizontalAlignment="Right" Margin="0,8,0,0" Click="OnClose" />
+  </Grid>
+</Window>
